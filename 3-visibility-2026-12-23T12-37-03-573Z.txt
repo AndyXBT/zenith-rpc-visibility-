@@ -1,0 +1,43 @@
+# 3-visibility | 2026-12-23T12:37:03.577Z
+# rpc: https://rpc.testnet.zenith.network/
+# node v26.15.1 | ethers 6.13.4 | android/arm64
+chain id: 936486
+owner: 0x2c4a2c10a9bc8Be6E1785Ac52D0644FAffd13e41
+dummy value: 0x44554d4d592d3832626337623932646262366634333700000000000000000000
+deploy tx: 0x5c92a4c52d7d311982435130182b09992379c625fe4b9b11f243a9bcea38ceb7
+contract: 0x728eeb7EaF726F7FF8F611FaD54156B6Fb99Ab32
+write tx: 0x7ba2e1e166aa49c63b5949303d531174c9aad7b0ce445c9062c9ea544371dac2
+write block: 7562 | status: 1
+
+[A] eth_call getter, no "from" (control)
+  outcome: REVERTED NotOwner
+  response: execution reverted
+
+[B] eth_call getter, "from" = unrelated address (control)
+  outcome: REVERTED NotOwner
+  response: execution reverted
+
+[C] eth_call getter, "from" = owner address, unsigned
+  outcome: VALUE VISIBLE
+  response: 0x44554d4d592d3832626337623932646262366634333700000000000000000000
+
+[D] eth_getStorageAt on the mapping slot
+  outcome: VALUE VISIBLE
+  response: 0x44554d4d592d3832626337623932646262366634333700000000000000000000
+
+[E] eth_getTransactionByHash, calldata of the write
+  outcome: VALUE VISIBLE
+  response: 0x21d8ce1a44554d4d592d3832626337623932646262366634333700000000000000000000
+
+[F] eth_getLogs, event emitted by the write
+  outcome: VALUE VISIBLE
+  response: [{"address":"0x728eeb7eaf726f7ff8f611fad54156b6fb99ab32","topics":["0x3e89a1e7600c4faaca71f76ce28ba4e5cf611f443149e4f8c62d3e87548a63d6","0x0000000000000000000000002c4a2c10a9bc8be6e1785ac52d0644faffd13e41"],"data":"0x44554d4d592d3832626337623932646262366634333700000000000000000000","blockHash":"0xbc18e996314e0c052dff6ea2ae44022c4b3126f11c64b7478510b409763463aa","blockNumber":"0x1d8a","blockTimestamp":"0x6b2bc07b","transactionHash":"0x7ba2e1e166aa49c63b5949303d531174c9aad7b0ce445c9062c9ea544371dac2","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+
+SUMMARY
+  A  REVERTED NotOwner      eth_call getter, no "from" (control)
+  B  REVERTED NotOwner      eth_call getter, "from" = unrelated address (control)
+  C  VALUE VISIBLE          eth_call getter, "from" = owner address, unsigned
+  D  VALUE VISIBLE          eth_getStorageAt on the mapping slot
+  E  VALUE VISIBLE          eth_getTransactionByHash, calldata of the write
+  F  VALUE VISIBLE          eth_getLogs, event emitted by the write
+saved: /data/data/com.termux/files/home/zenith-rpc-visibility/results/3-visibility-2026-12-23T12-37-03-573Z.txt
