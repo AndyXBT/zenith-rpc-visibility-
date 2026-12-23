@@ -1,0 +1,11 @@
+# 1-status | 2026-12-23T10:47:46.739Z
+# rpc: https://rpc.testnet.zenith.network/
+# node v26.15.1 | ethers 6.13.4 | android/arm64
+eth_chainId => 0xe4a26
+net_version => "936486"
+web3_clientVersion => "reth/v2.6.0-73a3a00/x86_64-unknown-linux-gnu"
+eth_blockNumber => "0x1bef"
+eth_gasPrice => "0xf4247"
+chain id (decimal): 936486
+latest block time: 2026-12-23T10:46:19.000Z
+saved: /data/data/com.termux/files/home/zenith-rpc-visibility/results/1-status-2026-12-23T10-47-46-735Z.txt
