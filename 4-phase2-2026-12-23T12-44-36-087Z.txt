@@ -1,0 +1,75 @@
+# 4-phase2 | 2026-12-23T12:44:36.091Z
+# rpc: https://rpc.testnet.zenith.network/
+# node v26.15.1 | ethers 6.13.4 | android/arm64
+chain id: 936486
+
+=== setup ===
+OwnerNote: 0xd67aDdEf7CE553385E67cC9553B09CEBc8213600
+
+=== 1. transaction held in the txpool (nonce gap, so it cannot be mined yet) ===
+dummy value: 0x44554d4d592d3738323566663630376631333831373500000000000000000000
+held tx: 0x1cde4a86025f375f9a44be583051cc2a4ddff24351c42f8834ffb01f129d17ee (nonce 4, current nonce 3)
+
+[P1] txpool_content while unmined
+  outcome: METHOD NOT AVAILABLE
+  response: code -32601: method not allowed: txpool_content
+
+[P2] eth_getTransactionByHash while unmined
+  outcome: VALUE VISIBLE
+  response: {"type":"0x2","chainId":"0xe4a26","nonce":"0x4","gas":"0x1d4c0","maxFeePerGas":"0x1e849c","maxPriorityFeePerGas":"0xf4240","to":"0xd67addef7ce553385e67cc9553b09cebc8213600","value":"0x0","accessList":[],"input":"0x21d8ce1a44554d4d592d3738323566663630376631333831373500000000000000000000","r":"0x78fa64c99113b26875ca1b9910eb469c5299756f2c0afdfcc67c587f0b4ac94d","s":"0x55b3b6ca2e451944a35fd17c4be464b202e54417c9b05dcc3a3adf9b704c2ef9","yParity":"0x0","v":"0x0","hash":"0x1cde4a86025f375f9a44be583051cc2a4ddff24351c42f8834ffb01f129d17ee","blockHash":null,"blockNumber":null,"transactionIndex":null,"fro... [670 chars, truncated here]
+
+receipt at this moment (null = still unmined): null
+gap filler tx: 0x02d5ea6f39211cf01fe100b3297419510d0e93aa5e42e3085581f28e4df9073c
+held tx mined in block 7613, status 1
+
+=== 2. debug / trace methods ===
+
+[T1] debug_traceTransaction
+  outcome: METHOD NOT AVAILABLE
+  response: code -32601: method not allowed: debug_traceTransaction
+
+[T2] trace_transaction
+  outcome: METHOD NOT AVAILABLE
+  response: code -32601: method not allowed: trace_transaction
+
+[T3] debug_getRawTransaction
+  outcome: METHOD NOT AVAILABLE
+  response: code -32601: method not allowed: debug_getRawTransaction
+
+[T4] debug_traceCall
+  outcome: METHOD NOT AVAILABLE
+  response: code -32601: method not allowed: debug_traceCall
+
+=== 3. comparison: AES-256-GCM applied by the application before sending ===
+CipherBox: 0x3d3aB69575163B099BAE8bBC99DA0143A2Ab2EFB
+put tx: 0x1b024923c59e01b64517f2f615f62cd63092926454d50fa67fd49d18df3243fa
+plaintext (dummy): 44554d4d592d504c41494e544558542d39383531623638373061383635363532
+blob sent: 6a6fb24ad88ef8f4d706e32d6ab7bd89de9c924432f88cd2b688582e4db8b6f5e58c09cb516a369adaa5ba659c16b2cc22a4ec7c2a962c8cec789340
+
+[E1] getter read: ciphertext
+  outcome: CIPHERTEXT VISIBLE
+  plaintext in response: false
+
+[E2] transaction calldata: ciphertext
+  outcome: CIPHERTEXT VISIBLE
+  plaintext in response: false
+  also visible: from 0x2c4a2c10a9bc8be6e1785ac52d0644faffd13e41, to 0x3d3ab69575163b099bae8bbc99da0143a2ab2efb, input 132 bytes
+
+[E3] decrypt fetched blob with a random key
+  outcome: DECRYPTION FAILED
+
+[E4] decrypt fetched blob with the real key
+  outcome: DECRYPTED, matches
+
+SUMMARY
+  P1  METHOD NOT AVAILABLE     txpool_content while unmined
+  P2  VALUE VISIBLE            eth_getTransactionByHash while unmined
+  T1  METHOD NOT AVAILABLE     debug_traceTransaction
+  T2  METHOD NOT AVAILABLE     trace_transaction
+  T3  METHOD NOT AVAILABLE     debug_getRawTransaction
+  T4  METHOD NOT AVAILABLE     debug_traceCall
+  E1  CIPHERTEXT VISIBLE       getter read: ciphertext
+  E2  CIPHERTEXT VISIBLE       transaction calldata: ciphertext
+  E3  DECRYPTION FAILED        decrypt fetched blob with a random key
+  E4  DECRYPTED, matches       decrypt fetched blob with the real key
+saved: /data/data/com.termux/files/home/zenith-rpc-visibility/results/4-phase2-2026-12-23T12-44-36-087Z.txt
