@@ -1,0 +1,14 @@
+{
+  "name": "zenith-rpc-visibility",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "status": "node scripts/1-status.js",
+    "wallet": "node scripts/2-wallet.js",
+    "visibility": "node scripts/3-visibility.js",
+    "phase2": "node scripts/4-phase2.js"
+  },
+  "dependencies": {
+    "ethers": "6.13.4"
+  }
+}
